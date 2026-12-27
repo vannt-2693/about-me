@@ -1,11 +1,40 @@
+/* Light theme (default) */
 :root {
     --color-primary: #e74c3c;
     --color-primary-dark: #c0392b;
+    --color-heading: #000;
+    --color-text: #333;
+    --color-text-soft: #555;
     --color-text-muted: #666;
+    --color-text-faint: #777;
+    --color-footer-title: #2d3748;
     --color-border: #e0e0e0;
+    --color-bg: white;
     --color-surface: #f8f9fa;
     --color-sand: #e6dace;
     --color-card: #f4ece6;
+    --color-avatar: #f0f0f0;
+    --shadow-header: rgba(0, 0, 0, 0.05);
+    --shadow-card: rgba(0, 0, 0, 0.15);
+}
+
+/* Dark theme: only the variables change */
+[data-theme="dark"] {
+    color-scheme: dark;
+    --color-heading: #f2f2f2;
+    --color-text: #dcdee2;
+    --color-text-soft: #b9bcc2;
+    --color-text-muted: #adb0b6;
+    --color-text-faint: #979aa1;
+    --color-footer-title: #d5d9e0;
+    --color-border: #3f434a;
+    --color-bg: #181a1e;
+    --color-surface: #111316;
+    --color-sand: #2b2622;
+    --color-card: #363029;
+    --color-avatar: #363029;
+    --shadow-header: rgba(0, 0, 0, 0.5);
+    --shadow-card: rgba(0, 0, 0, 0.45);
 }
 
 /* Brand colors as "r, g, b" so they also work inside rgba() */
@@ -26,7 +55,7 @@
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
     line-height: 1.6;
-    color: #333;
+    color: var(--color-text);
     background-color: var(--color-surface);
     overflow-x: hidden;
 }
@@ -37,9 +66,9 @@ body {
 
 /* Header */
 .header {
-    background: white;
+    background: var(--color-bg);
     padding: 20px 0;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 2px 10px var(--shadow-header);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -68,7 +97,7 @@ body {
 .logo-text {
     font-size: 18px;
     font-weight: 600;
-    color: #000;
+    color: var(--color-heading);
 }
 
 .logo-subtitle {
@@ -97,11 +126,72 @@ body {
     color: var(--color-primary);
 }
 
+.header-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+/* Language and theme buttons */
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.control-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    height: 32px;
+    min-width: 32px;
+    padding: 0 7px;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: transparent;
+    color: var(--color-text-muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+.control-btn:hover {
+    border-color: var(--color-primary);
+}
+
+.control-btn:hover svg {
+    color: var(--color-primary);
+}
+
+.control-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+[lang="en"] [data-lang="en"],
+[lang="vi"] [data-lang="vi"] {
+    color: var(--color-primary);
+}
+
+/* Show the icon of the theme you would switch to */
+[data-theme="dark"] .icon-moon,
+:root:not([data-theme="dark"]) .icon-sun {
+    display: none;
+}
+
 /* Main Content */
 .main {
     min-height: calc(100vh - 200px);
     position: relative;
-    background: linear-gradient(to right, var(--color-sand) 40%, white 40%);
+    background: linear-gradient(to right, var(--color-sand) 40%, var(--color-bg) 40%);
 }
 
 .main-content {
@@ -122,7 +212,7 @@ body {
     background: var(--color-card);
     padding: 50px 40px 0;
     text-align: center;
-    box-shadow: -15px 15px 40px rgba(0, 0, 0, 0.15);
+    box-shadow: -15px 15px 40px var(--shadow-card);
     z-index: 10;
 }
 
@@ -262,7 +352,7 @@ body {
 .profile-name {
     font-size: 38px;
     font-weight: 600;
-    color: #000;
+    color: var(--color-heading);
     margin-bottom: 20px;
     line-height: 1.2;
 }
@@ -286,7 +376,7 @@ body {
     display: flex;
     justify-content: center;
     gap: 15px;
-    background: white;
+    background: var(--color-bg);
     padding: 15px 20px;
     margin: 20px -40px 0;
     position: relative;
@@ -296,7 +386,7 @@ body {
     width: 35px;
     height: 35px;
     border-radius: 50%;
-    background: white;
+    background: var(--color-bg);
     color: var(--color-text-muted);
     border: 2px solid var(--color-border);
     display: flex;
@@ -338,9 +428,14 @@ body {
 .hello-title {
     font-size: 90px;
     font-weight: 700;
-    color: #000;
+    color: var(--color-heading);
     margin-bottom: 10px;
     line-height: 1;
+}
+
+/* "Xin chào" is slightly wider than its column on desktop */
+[lang="vi"] .hello-title {
+    white-space: nowrap;
 }
 
 .hello-subtitle {
@@ -382,13 +477,13 @@ body {
 
 .btn-secondary {
     background: transparent;
-    color: #000;
-    border: 2px solid #000;
+    color: var(--color-heading);
+    border: 2px solid var(--color-heading);
 }
 
 .btn-secondary:hover {
-    background: #000;
-    color: white;
+    background: var(--color-heading);
+    color: var(--color-bg);
     transform: translateY(-2px);
 }
 
@@ -486,7 +581,7 @@ body {
 
 .access-denied p {
     font-size: 12px;
-    color: #555;
+    color: var(--color-text-soft);
     margin: 0;
     font-weight: 400;
     line-height: 1.4;
@@ -514,7 +609,7 @@ body {
 
 .footer-left p {
     font-size: 13px;
-    color: #777;
+    color: var(--color-text-faint);
     margin-bottom: 8px;
     line-height: 1.5;
 }
@@ -546,7 +641,7 @@ body {
 .contact-item strong {
     display: block;
     font-size: 15px;
-    color: #2d3748;
+    color: var(--color-footer-title);
     margin-bottom: 12px;
     font-weight: 600;
     letter-spacing: 0.5px;
@@ -554,7 +649,7 @@ body {
 
 .contact-item p {
     font-size: 14px;
-    color: #555;
+    color: var(--color-text-soft);
     font-weight: 400;
 }
 
@@ -592,7 +687,7 @@ body {
 /* Responsive Design: each block only lists what changes from the wider one */
 @media (max-width: 1179px) {
     .main {
-        background: white;
+        background: var(--color-bg);
         min-height: auto;
     }
 
@@ -659,6 +754,22 @@ body {
     }
 }
 
+/* Make room for the language and theme buttons on narrow single-row headers */
+@media (max-width: 960px) {
+    .header-content {
+        padding: 0 20px;
+    }
+
+    .header-menu,
+    .nav {
+        gap: 16px;
+    }
+
+    .nav-link {
+        font-size: 13px;
+    }
+}
+
 @media (max-width: 768px) {
     .header-content {
         flex-direction: column;
@@ -676,6 +787,17 @@ body {
         gap: 15px;
         flex-wrap: wrap;
         justify-content: center;
+    }
+
+    .header-menu {
+        display: contents;
+    }
+
+    /* Top right corner, so the header does not get taller */
+    .header-controls {
+        position: absolute;
+        top: 15px;
+        right: 15px;
     }
 
     .nav-link {
@@ -947,7 +1069,7 @@ body {
 /* Landscape Mobile - All Phones (overrides the max-width blocks above) */
 @media (orientation: landscape) and (max-height: 500px) and (min-width: 500px) {
     .main {
-        background: linear-gradient(to right, var(--color-sand) 38%, white 38%);
+        background: linear-gradient(to right, var(--color-sand) 38%, var(--color-bg) 38%);
         min-height: calc(100vh - 120px);
     }
 
@@ -967,7 +1089,7 @@ body {
         transform: translateY(-50%);
         width: 200px;
         padding: 18px 15px 0;
-        box-shadow: -10px 10px 30px rgba(0, 0, 0, 0.15);
+        box-shadow: -10px 10px 30px var(--shadow-card);
         z-index: 10;
     }
 
@@ -975,7 +1097,7 @@ body {
         width: 80px;
         height: 80px;
         margin-bottom: 12px;
-        background: #f0f0f0;
+        background: var(--color-avatar);
     }
 
     .profile-name {
@@ -1078,7 +1200,7 @@ body {
 
     .contact-item-simple p {
         font-size: 11px;
-        color: #333;
+        color: var(--color-text);
         margin: 0;
         font-weight: 500;
     }
