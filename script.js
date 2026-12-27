@@ -126,7 +126,7 @@ function initAvatar() {
         if (specialCard.querySelector('img')) return;
 
         const img = document.createElement('img');
-        img.src = '/images/IMG_B3.webp';
+        img.src = 'images/IMG_B3.webp';
         img.alt = 'Nguyễn Thế Vân';
         specialCard.appendChild(img);
     }
