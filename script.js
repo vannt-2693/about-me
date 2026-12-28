@@ -1,7 +1,7 @@
 'use strict';
 
 const MOBILE_MAX_WIDTH = 1179;     // same breakpoint as style.css
-const TYPING_SPEED = 35;           // ms per character
+const TYPING_SPEED = 70;           // ms per character
 
 // English is the text in index.html. A key missing here falls back to English.
 // The red letters of the titles, read in menu order, spell a word:
@@ -219,11 +219,15 @@ function initTyping() {
         const text = texts[index];
         let i = 0;
 
-        // Reserve the full height so the layout does not shift while typing
-        p.style.minHeight = p.offsetHeight + 'px';
-        p.textContent = '';
+        // The whole text is laid out from the start and only revealed, so every
+        // character appears at its final position, even in centered text
+        const typed = document.createElement('span');
+        const untyped = document.createElement('span');
+        typed.className = 'typing-cursor';
+        untyped.className = 'untyped';
+        untyped.textContent = text;
+        p.replaceChildren(typed, untyped);
         p.style.visibility = 'visible';
-        p.classList.add('typing-cursor');
 
         function typeNext() {
             if (page.hidden) {
@@ -231,21 +235,21 @@ function initTyping() {
                 return;
             }
             if (i < text.length) {
-                p.textContent += text.charAt(i);
                 i++;
+                typed.textContent = text.slice(0, i);
+                untyped.textContent = text.slice(i);
                 timer = setTimeout(typeNext, TYPING_SPEED);
             } else {
-                finishParagraph(p);
+                finishParagraph(p, text);
                 typeParagraph(index + 1);
             }
         }
         typeNext();
     }
 
-    function finishParagraph(p) {
+    function finishParagraph(p, text) {
+        p.textContent = text;
         p.style.visibility = 'visible';
-        p.style.minHeight = '';
-        p.classList.remove('typing-cursor');
     }
 
     function start() {
@@ -275,7 +279,7 @@ function initTyping() {
 
             clearTimeout(timer);
             resume = null;
-            paragraphs.forEach(finishParagraph);
+            paragraphs.forEach((p, index) => finishParagraph(p, texts[index]));
         },
 
         // Back on the About page: continue from the same character
@@ -286,38 +290,17 @@ function initTyping() {
             resume = null;
             typeNext();
         },
-
-        // Re-measure the reserved height after a resize
-        updateReservedHeight() {
-            if (page.hidden) return;  // a hidden paragraph cannot be measured
-
-            paragraphs.forEach((p, index) => {
-                if (!p.classList.contains('typing-cursor')) return;
-
-                // Measure the full text in a hidden copy of the paragraph
-                const probe = document.createElement('div');
-                probe.style.cssText = window.getComputedStyle(p).cssText;
-                probe.style.position = 'absolute';
-                probe.style.visibility = 'hidden';
-                probe.style.minHeight = '0';
-                probe.textContent = texts[index];
-                document.body.appendChild(probe);
-                p.style.minHeight = probe.offsetHeight + 'px';
-                probe.remove();
-            });
-        },
     };
 }
 
 /* ---------- Resize / rotation ---------- */
-function initViewportChange(updateReservedHeight) {
+function initViewportChange() {
     const ROTATION_RATIO_CHANGE = 0.3; // a bigger width/height change is treated as a rotation
 
     let resizeTimer = null;
     let lastRatio = window.innerWidth / window.innerHeight;
 
     function handleRotation() {
-        updateReservedHeight();
         setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 100);
     }
 
@@ -330,8 +313,6 @@ function initViewportChange(updateReservedHeight) {
 
             if (Math.abs(ratio - lastRatio) > ROTATION_RATIO_CHANGE) {
                 handleRotation();
-            } else {
-                updateReservedHeight();
             }
             lastRatio = ratio;
         }, 200);
@@ -347,4 +328,4 @@ const typing = initTyping();
 const navigation = initNavigation();
 navigation.onChange(typing.handlePageChange);
 language.onChange(typing.handleLanguageChange);
-initViewportChange(typing.updateReservedHeight);
+initViewportChange();

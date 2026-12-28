@@ -513,9 +513,15 @@ body {
     margin-bottom: 20px;
 }
 
-/* Typing cursor effect */
+/* Typing effect: text that is laid out but not typed yet */
+.untyped {
+    visibility: hidden;
+}
+
+/* Typing cursor; "absolute" keeps it from pushing the text */
 .typing-cursor::after {
-    content: '|';
+    content: '_';
+    position: absolute;
     color: var(--color-primary);
     font-weight: 700;
     animation: blink 0.7s infinite;
