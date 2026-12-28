@@ -924,9 +924,16 @@ body {
         font-size: 12px;
     }
 
+    /* Always one row: the gap shrinks with the screen (285px = side padding + the four labels) */
+    .nav {
+        flex-wrap: nowrap;
+        gap: clamp(8px, calc((100vw - 285px) / 3), 35px);
+    }
+
     .nav-link {
         font-size: 12px;
-        padding: 6px 10px;
+        padding: 6px 0;
+        white-space: nowrap;
     }
 
     .main-content {
