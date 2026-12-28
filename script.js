@@ -181,10 +181,12 @@ function initAvatar() {
 function initNavigation() {
     const navLinks = document.querySelectorAll('.nav-link');
     const sections = document.querySelectorAll('.content-section');
+    let onChange = () => {};
 
     function showPage(page) {
         navLinks.forEach((link) => link.classList.toggle('active', link.dataset.page === page));
         sections.forEach((section) => { section.hidden = section.id !== `page-${page}`; });
+        onChange();
     }
 
     document.querySelectorAll('[data-page]').forEach((trigger) => {
@@ -193,15 +195,19 @@ function initNavigation() {
             showPage(trigger.dataset.page);
         });
     });
+
+    return { onChange(callback) { onChange = callback; } };
 }
 
 /* ---------- Typing effect on the About description ---------- */
 function initTyping() {
-    const description = document.querySelector('#page-about .description');
+    const page = document.getElementById('page-about');
+    const description = page.querySelector('.description');
     const paragraphs = Array.from(description.querySelectorAll('p'));
     let texts = paragraphs.map((p) => p.textContent);
     let started = false;
     let timer = null;
+    let resume = null;  // set while typing is paused because another page is open
 
     // Keep the text for layout, but make it invisible until it is typed
     paragraphs.forEach((p) => { p.style.visibility = 'hidden'; });
@@ -220,6 +226,10 @@ function initTyping() {
         p.classList.add('typing-cursor');
 
         function typeNext() {
+            if (page.hidden) {
+                resume = typeNext;
+                return;
+            }
             if (i < text.length) {
                 p.textContent += text.charAt(i);
                 i++;
@@ -264,11 +274,23 @@ function initTyping() {
             if (!started) return;  // not typed yet: the new text will be typed later
 
             clearTimeout(timer);
+            resume = null;
             paragraphs.forEach(finishParagraph);
+        },
+
+        // Back on the About page: continue from the same character
+        handlePageChange() {
+            if (page.hidden || !resume) return;
+
+            const typeNext = resume;
+            resume = null;
+            typeNext();
         },
 
         // Re-measure the reserved height after a resize
         updateReservedHeight() {
+            if (page.hidden) return;  // a hidden paragraph cannot be measured
+
             paragraphs.forEach((p, index) => {
                 if (!p.classList.contains('typing-cursor')) return;
 
@@ -319,9 +341,10 @@ function initViewportChange(updateReservedHeight) {
 // Loaded with "defer", so the document is already parsed here
 initTheme();
 initAvatar();
-initNavigation();
 
 const language = initLanguage();   // before typing, so the right language is typed
 const typing = initTyping();
+const navigation = initNavigation();
+navigation.onChange(typing.handlePageChange);
 language.onChange(typing.handleLanguageChange);
 initViewportChange(typing.updateReservedHeight);
