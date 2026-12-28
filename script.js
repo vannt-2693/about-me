@@ -207,7 +207,9 @@ function initTyping() {
     let texts = paragraphs.map((p) => p.textContent);
     let started = false;
     let timer = null;
-    let resume = null;  // set while typing is paused because another page is open
+    let onScreen = false;
+    let resume = null;  // set while typing is paused
+
 
     // Keep the text for layout, but make it invisible until it is typed
     paragraphs.forEach((p) => { p.style.visibility = 'hidden'; });
@@ -230,7 +232,8 @@ function initTyping() {
         p.style.visibility = 'visible';
 
         function typeNext() {
-            if (page.hidden) {
+            // Pause while another page is open or the text is scrolled out of view
+            if (page.hidden || !onScreen) {
                 resume = typeNext;
                 return;
             }
@@ -252,23 +255,31 @@ function initTyping() {
         p.style.visibility = 'visible';
     }
 
-    function start() {
-        started = true;
-        typeParagraph(0);
+    // Start typing, or continue from the same character
+    function startOrResume() {
+        if (page.hidden || !onScreen) return;
+
+        if (!started) {
+            started = true;
+            typeParagraph(0);
+        } else if (resume) {
+            const typeNext = resume;
+            resume = null;
+            typeNext();
+        }
     }
 
     if (window.innerWidth <= MOBILE_MAX_WIDTH) {
-        // Mobile/tablet: wait until 30% of the description is on screen
-        const observer = new IntersectionObserver((entries) => {
-            if (entries.some((entry) => entry.isIntersecting)) {
-                observer.disconnect();
-                start();
-            }
-        }, { threshold: 0.3 });
+        // Mobile/tablet: type only while at least 30% of the description is on screen
+        const VISIBLE_RATIO = 0.3;
 
-        observer.observe(description);
+        new IntersectionObserver((entries) => {
+            onScreen = entries[entries.length - 1].intersectionRatio >= VISIBLE_RATIO;
+            startOrResume();
+        }, { threshold: VISIBLE_RATIO }).observe(description);
     } else {
-        start();
+        onScreen = true;
+        startOrResume();
     }
 
     return {
@@ -282,14 +293,7 @@ function initTyping() {
             paragraphs.forEach((p, index) => finishParagraph(p, texts[index]));
         },
 
-        // Back on the About page: continue from the same character
-        handlePageChange() {
-            if (page.hidden || !resume) return;
-
-            const typeNext = resume;
-            resume = null;
-            typeNext();
-        },
+        handlePageChange: startOrResume,
     };
 }
 
