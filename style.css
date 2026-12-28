@@ -64,6 +64,15 @@ body {
     color: var(--color-primary);
 }
 
+/* Red letter, but the marks above and below it (as in "ồ", "ệ") keep the title color.
+   The two stops sit in the gaps between the letter and its marks. */
+.accent-letter {
+    background: linear-gradient(currentColor 33%, var(--color-primary) 33% 83%, currentColor 83%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
 /* Header */
 .header {
     background: var(--color-bg);
