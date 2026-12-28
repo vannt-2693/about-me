@@ -5,14 +5,14 @@ const TYPING_SPEED = 35;           // ms per character
 
 // English is the text in index.html. A key missing here falls back to English.
 // The red letters of the titles, read in menu order, spell a word:
-// English "Hero" (HEllo, pRojects, cOntact), Vietnamese "CODE" (xin Chào, hỒ sơ, Dự án, liên hỆ).
+// English "Hero" (HEllo, pRojects, cOntact), Vietnamese "CODE" (c in chào, ồ in hồ, d in dự, ệ in hệ).
 // "accent-letter" colors only the letter; its Vietnamese marks keep the title color.
 const VIETNAMESE = {
     'nav.about': 'GIỚI THIỆU',
     'nav.resume': 'HỒ SƠ',
     'nav.projects': 'DỰ ÁN',
     'nav.contact': 'LIÊN HỆ',
-    'about.title': 'Xin <span class="accent">C</span>hào',
+    'about.title': 'Xin <span class="accent">c</span>hào',
     'about.subtitle': 'Tôi là ai & tôi làm gì',
     'about.intro': 'Tôi là DevOps Engineer có chuyên môn về hạ tầng cloud, tự động hóa, bảo mật và tích hợp/triển khai liên tục (CI/CD). Tôi chuyên xây dựng các hệ thống dễ mở rộng với Docker, Kubernetes và nhiều nền tảng cloud khác nhau.',
     'about.motto': 'Đã thất bại bao nhiêu lần? Hãy để hôm nay tốt hơn hôm qua, và thật sự tạo nên khác biệt.',
